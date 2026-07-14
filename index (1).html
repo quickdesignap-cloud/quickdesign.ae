@@ -1,0 +1,460 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Fullbleed — Print & Advertising</title>
+<meta name="description" content="Fullbleed Print & Ad Co. — business cards, banners, vehicle wraps, and marketing collateral, designed and printed in-house.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Inter:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper: #EDEAE0;
+    --paper-dim: #E1DCCC;
+    --ink: #19181C;
+    --ink-soft: #55504A;
+    --spot: #FF4713;
+    --cyan: #00AEEF;
+    --magenta: #EC1E79;
+    --yellow: #FFCC00;
+    --line: rgba(25,24,28,0.16);
+    --radius: 2px;
+  }
+
+  *{ box-sizing:border-box; margin:0; padding:0; }
+
+  html{ scroll-behavior:smooth; }
+
+  body{
+    background:var(--paper);
+    color:var(--ink);
+    font-family:'Inter', -apple-system, sans-serif;
+    line-height:1.5;
+    -webkit-font-smoothing:antialiased;
+  }
+
+  h1,h2,h3{ font-family:'Archivo Black', 'Inter', sans-serif; text-transform:uppercase; line-height:1.05; letter-spacing:-0.01em; }
+
+  .mono{ font-family:'IBM Plex Mono', monospace; }
+
+  .wrap{ max-width:1120px; margin:0 auto; padding:0 32px; }
+
+  a{ color:inherit; text-decoration:none; }
+
+  /* registration mark decoration */
+  .regmark{
+    position:absolute; width:22px; height:22px; opacity:0.55;
+  }
+  .regmark svg{ width:100%; height:100%; display:block; }
+
+  /* ---------- HEADER ---------- */
+  header{
+    position:sticky; top:0; z-index:50;
+    background:rgba(237,234,224,0.92);
+    backdrop-filter:blur(6px);
+    border-bottom:1px solid var(--line);
+  }
+  .nav{
+    display:flex; align-items:center; justify-content:space-between;
+    height:72px;
+  }
+  .logo{
+    display:flex; align-items:center; gap:10px;
+    font-family:'Archivo Black', sans-serif; font-size:20px; letter-spacing:-0.02em;
+  }
+  .logo .dot-cluster{ display:flex; gap:2px; }
+  .logo .dot-cluster span{ width:7px; height:7px; border-radius:50%; display:block; }
+  .logo .dot-cluster span:nth-child(1){ background:var(--cyan); }
+  .logo .dot-cluster span:nth-child(2){ background:var(--magenta); }
+  .logo .dot-cluster span:nth-child(3){ background:var(--yellow); }
+
+  nav.links{ display:flex; gap:36px; font-size:14px; font-weight:600; }
+  nav.links a{ position:relative; padding:4px 0; }
+  nav.links a::after{
+    content:''; position:absolute; left:0; bottom:0; width:0; height:2px; background:var(--spot);
+    transition:width .2s ease;
+  }
+  nav.links a:hover::after{ width:100%; }
+
+  .nav-cta{
+    background:var(--ink); color:var(--paper); padding:10px 18px;
+    font-family:'IBM Plex Mono', monospace; font-size:13px; font-weight:500;
+    border-radius:var(--radius);
+    transition:background .2s ease;
+  }
+  .nav-cta:hover{ background:var(--spot); }
+
+  .menu-btn{ display:none; background:none; border:none; cursor:pointer; }
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    padding:120px 0 100px;
+    overflow:hidden;
+  }
+  .hero .regmark{ }
+  .hero .rm-tl{ top:24px; left:24px; }
+  .hero .rm-tr{ top:24px; right:24px; }
+  .hero .rm-bl{ bottom:24px; left:24px; }
+  .hero .rm-br{ bottom:24px; right:24px; }
+
+  .eyebrow{
+    font-family:'IBM Plex Mono', monospace; font-size:13px; letter-spacing:0.08em;
+    text-transform:uppercase; color:var(--ink-soft);
+    display:flex; align-items:center; gap:10px; margin-bottom:22px;
+  }
+  .eyebrow::before{ content:''; width:26px; height:1px; background:var(--ink-soft); display:block; }
+
+  .hero h1{
+    font-size:clamp(44px, 8vw, 96px);
+    max-width:900px;
+    animation:riseIn .7s ease both;
+  }
+  .hero h1 .accent{ color:var(--spot); }
+
+  .hero p{
+    max-width:520px; margin-top:24px; font-size:18px; color:var(--ink-soft);
+    animation:riseIn .7s .1s ease both;
+  }
+
+  @keyframes riseIn{
+    from{ opacity:0; transform:translateY(14px); }
+    to{ opacity:1; transform:translateY(0); }
+  }
+
+  .stamp-btn{
+    display:inline-flex; align-items:center; gap:10px;
+    margin-top:36px;
+    background:var(--ink); color:var(--paper);
+    font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:15px;
+    padding:16px 26px;
+    border:2px dashed var(--paper);
+    outline:2px solid var(--ink);
+    outline-offset:0;
+    transform:rotate(-2deg);
+    cursor:pointer;
+    transition:transform .2s ease, background .2s ease, color .2s ease;
+    animation:riseIn .7s .2s ease both;
+  }
+  .stamp-btn:hover{ transform:rotate(0deg) scale(1.03); background:var(--spot); color:var(--ink); outline-color:var(--spot); }
+
+  /* ---------- SECTION shared ---------- */
+  section{ padding:96px 0; position:relative; }
+  .section-head{ max-width:640px; margin-bottom:56px; }
+  .section-head h2{ font-size:clamp(30px,4vw,46px); margin-top:10px; }
+
+  /* ---------- SERVICES ---------- */
+  .services{ border-top:1px solid var(--line); }
+  .service-grid{
+    display:grid; grid-template-columns:repeat(2, 1fr); gap:1px;
+    background:var(--line); border:1px solid var(--line);
+  }
+  .service-card{
+    background:var(--paper); padding:36px 32px;
+    transition:background .2s ease;
+  }
+  .service-card:hover{ background:var(--paper-dim); }
+  .service-card .dots{ display:flex; gap:6px; margin-bottom:20px; }
+  .service-card .dots span{ width:10px; height:10px; border-radius:50%; }
+  .service-card h3{ font-size:21px; margin-bottom:10px; text-transform:none; letter-spacing:0; }
+  .service-card p{ color:var(--ink-soft); font-size:15px; margin-bottom:16px; }
+  .service-card .spec{ font-size:12px; color:var(--ink-soft); letter-spacing:0.05em; }
+
+  /* ---------- WHY STRIP ---------- */
+  .why{ border-top:1px solid var(--line); background:var(--paper-dim); }
+  .why-grid{ display:grid; grid-template-columns:repeat(3,1fr); gap:40px; }
+  .why-item .num{ font-family:'IBM Plex Mono', monospace; color:var(--spot); font-size:13px; margin-bottom:10px; display:block; }
+  .why-item h3{ font-size:18px; text-transform:none; letter-spacing:0; margin-bottom:8px; }
+  .why-item p{ color:var(--ink-soft); font-size:14px; }
+
+  /* ---------- WORK / JOB DOCKETS ---------- */
+  .work{ border-top:1px solid var(--line); }
+  .docket-strip{
+    display:grid; grid-template-columns:repeat(4,1fr); gap:20px;
+  }
+  .docket{
+    border:1px solid var(--line); background:var(--paper);
+  }
+  .swatch{ height:140px; position:relative; overflow:hidden; }
+  .docket-info{ padding:16px 18px; border-top:1px dashed var(--line); }
+  .docket-info .job-no{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft); display:block; margin-bottom:6px; }
+  .docket-info .job-title{ font-weight:600; font-size:14px; }
+  .docket-info .job-spec{ font-family:'IBM Plex Mono', monospace; font-size:11px; color:var(--ink-soft); margin-top:6px; }
+
+  /* ---------- CONTACT / TICKET ---------- */
+  .contact{ background:var(--ink); color:var(--paper); border-top:1px solid var(--line); }
+  .contact .eyebrow{ color:#B7B2A6; }
+  .contact .eyebrow::before{ background:#B7B2A6; }
+  .contact .section-head h2{ color:var(--paper); }
+  .contact .section-head p{ color:#B7B2A6; margin-top:14px; font-size:16px; }
+
+  .ticket{
+    background:var(--paper); color:var(--ink);
+    border:2px dashed var(--ink);
+    position:relative;
+    padding:44px;
+  }
+  .ticket::before, .ticket::after{
+    content:''; position:absolute; top:50%; width:26px; height:26px;
+    background:var(--ink); border-radius:50%; transform:translateY(-50%);
+  }
+  .ticket::before{ left:-14px; }
+  .ticket::after{ right:-14px; }
+
+  .ticket-head{
+    display:flex; justify-content:space-between; align-items:baseline;
+    border-bottom:1px dashed var(--line); padding-bottom:18px; margin-bottom:28px;
+  }
+  .ticket-head h3{ font-size:20px; }
+  .ticket-head span{ font-family:'IBM Plex Mono', monospace; font-size:12px; color:var(--ink-soft); }
+
+  .field-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-bottom:22px; }
+  .field{ display:flex; flex-direction:column; gap:8px; }
+  .field.full{ grid-column:1 / -1; }
+  .field label{
+    font-family:'IBM Plex Mono', monospace; font-size:11px; text-transform:uppercase;
+    letter-spacing:0.06em; color:var(--ink-soft);
+  }
+  .field input, .field select, .field textarea{
+    border:none; border-bottom:1px solid var(--ink); background:transparent;
+    font-family:'Inter', sans-serif; font-size:15px; padding:8px 2px;
+    color:var(--ink);
+  }
+  .field input:focus, .field select:focus, .field textarea:focus{
+    outline:none; border-bottom:2px solid var(--spot);
+  }
+  .field textarea{ resize:vertical; min-height:70px; }
+
+  .submit-stamp{
+    margin-top:10px;
+    background:var(--ink); color:var(--paper);
+    font-family:'IBM Plex Mono', monospace; font-weight:500; font-size:14px;
+    padding:15px 24px; border:none; cursor:pointer;
+    transition:background .2s ease, transform .2s ease;
+  }
+  .submit-stamp:hover{ background:var(--spot); transform:translateY(-2px); }
+
+  /* ---------- FOOTER ---------- */
+  footer{ padding:40px 0; position:relative; border-top:1px solid var(--line); }
+  .foot-row{ display:flex; justify-content:space-between; align-items:center; font-size:13px; color:var(--ink-soft); }
+  .foot-row .mono{ font-size:12px; }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .service-grid{ grid-template-columns:1fr; }
+    .why-grid{ grid-template-columns:1fr; gap:28px; }
+    .docket-strip{ grid-template-columns:1fr 1fr; }
+    .field-grid{ grid-template-columns:1fr; }
+  }
+  @media (max-width:640px){
+    nav.links{ display:none; }
+    .nav-cta{ display:none; }
+    .menu-btn{ display:block; }
+    .hero{ padding:90px 0 70px; }
+    .docket-strip{ grid-template-columns:1fr; }
+    .ticket{ padding:28px 20px; }
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{ animation-duration:0.001ms !important; transition-duration:0.001ms !important; scroll-behavior:auto !important; }
+  }
+
+  :focus-visible{ outline:2px solid var(--spot); outline-offset:2px; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="logo">
+      <span class="dot-cluster"><span></span><span></span><span></span></span>
+      FULLBLEED
+    </div>
+    <nav class="links">
+      <a href="#services">Services</a>
+      <a href="#work">Work</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a href="#contact" class="nav-cta">Get a Quote</a>
+    <button class="menu-btn" aria-label="Menu">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="regmark rm-tl">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1"/><line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="1"/><line x1="0" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="1"/></svg>
+  </div>
+  <div class="regmark rm-tr">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1"/><line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="1"/><line x1="0" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="1"/></svg>
+  </div>
+  <div class="regmark rm-bl">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1"/><line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="1"/><line x1="0" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="1"/></svg>
+  </div>
+  <div class="regmark rm-br">
+    <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1"/><line x1="12" y1="0" x2="12" y2="24" stroke="currentColor" stroke-width="1"/><line x1="0" y1="12" x2="24" y2="12" stroke="currentColor" stroke-width="1"/></svg>
+  </div>
+
+  <div class="wrap">
+    <div class="eyebrow">Print & Advertising, Est. In-House</div>
+    <h1>Printed <span class="accent">to the</span> edge.</h1>
+    <p>Business cards, banners, wraps, and everything in between — designed and printed under one roof, with no minimum small enough to turn away.</p>
+    <a href="#contact" class="stamp-btn">GET A QUOTE →</a>
+  </div>
+</section>
+
+<section class="services" id="services">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Services</div>
+      <h2>What we print</h2>
+    </div>
+    <div class="service-grid">
+      <div class="service-card">
+        <div class="dots"><span style="background:var(--cyan)"></span><span style="background:var(--magenta)"></span><span style="background:var(--yellow)"></span></div>
+        <h3>Business Cards & Stationery</h3>
+        <p>Letterheads, cards, and envelopes on stock you can feel — matte, uncoated, or foil.</p>
+        <div class="spec mono">OFFSET / DIGITAL — 100–10,000 UNITS</div>
+      </div>
+      <div class="service-card">
+        <div class="dots"><span style="background:var(--spot)"></span><span style="background:var(--yellow)"></span><span style="background:var(--cyan)"></span></div>
+        <h3>Banners & Signage</h3>
+        <p>Storefronts, event backdrops, and yard signs, cut and finished for outdoor durability.</p>
+        <div class="spec mono">LARGE FORMAT — UP TO 10FT WIDE</div>
+      </div>
+      <div class="service-card">
+        <div class="dots"><span style="background:var(--magenta)"></span><span style="background:var(--cyan)"></span><span style="background:var(--spot)"></span></div>
+        <h3>Vehicle Wraps</h3>
+        <p>Full or partial wraps and decals, measured and installed by our own crew.</p>
+        <div class="spec mono">VINYL — FULL / PARTIAL / DECAL</div>
+      </div>
+      <div class="service-card">
+        <div class="dots"><span style="background:var(--yellow)"></span><span style="background:var(--spot)"></span><span style="background:var(--magenta)"></span></div>
+        <h3>Marketing Collateral</h3>
+        <p>Flyers, brochures, and direct mail — designed, proofed, and mailed if you need it.</p>
+        <div class="spec mono">DIGITAL — DESIGN INCLUDED</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="why">
+  <div class="wrap why-grid">
+    <div class="why-item">
+      <span class="num mono">01 / TURNAROUND</span>
+      <h3>Most jobs in 48 hours</h3>
+      <p>Rush options available for same-week events and last-minute campaigns.</p>
+    </div>
+    <div class="why-item">
+      <span class="num mono">02 / IN-HOUSE</span>
+      <h3>Design under the same roof</h3>
+      <p>No outsourced files or lost-in-translation proofs — your designer sees the press.</p>
+    </div>
+    <div class="why-item">
+      <span class="num mono">03 / SCALE</span>
+      <h3>One card or ten thousand</h3>
+      <p>We run small test batches and full production runs at the same counter.</p>
+    </div>
+  </div>
+</section>
+
+<section class="work" id="work">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Portfolio</div>
+      <h2>Recent jobs</h2>
+    </div>
+    <div class="docket-strip">
+      <div class="docket">
+        <div class="swatch" style="background:var(--spot)"></div>
+        <div class="docket-info">
+          <span class="job-no">JOB № 0142</span>
+          <div class="job-title">Storefront Banner</div>
+          <div class="job-spec">10FT × 3FT — VINYL</div>
+        </div>
+      </div>
+      <div class="docket">
+        <div class="swatch" style="background:var(--cyan)"></div>
+        <div class="docket-info">
+          <span class="job-no">JOB № 0139</span>
+          <div class="job-title">Food Truck Wrap</div>
+          <div class="job-spec">FULL WRAP — VINYL</div>
+        </div>
+      </div>
+      <div class="docket">
+        <div class="swatch" style="background:var(--yellow)"></div>
+        <div class="docket-info">
+          <span class="job-no">JOB № 0135</span>
+          <div class="job-title">Launch Postcards</div>
+          <div class="job-spec">5,000 UNITS — OFFSET</div>
+        </div>
+      </div>
+      <div class="docket">
+        <div class="swatch" style="background:var(--magenta)"></div>
+        <div class="docket-info">
+          <span class="job-no">JOB № 0128</span>
+          <div class="job-title">Studio Stationery</div>
+          <div class="job-spec">FOIL — LETTERPRESS</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="section-head">
+      <div class="eyebrow">Start a Project</div>
+      <h2>Get your quote</h2>
+      <p>Tell us what you need printed. We'll get back to you with pricing and turnaround, usually within one business day.</p>
+    </div>
+
+    <form class="ticket" onsubmit="event.preventDefault(); this.querySelector('.submit-stamp').textContent='SENT ✓'; this.querySelector('.submit-stamp').style.background='var(--spot)';">
+      <div class="ticket-head">
+        <h3>Print Order Ticket</h3>
+        <span class="mono">NO. ______ / DATE ______</span>
+      </div>
+
+      <div class="field-grid">
+        <div class="field">
+          <label for="name">Name</label>
+          <input id="name" type="text" required>
+        </div>
+        <div class="field">
+          <label for="company">Company</label>
+          <input id="company" type="text">
+        </div>
+        <div class="field">
+          <label for="type">Project type</label>
+          <select id="type">
+            <option>Business Cards & Stationery</option>
+            <option>Banners & Signage</option>
+            <option>Vehicle Wraps</option>
+            <option>Marketing Collateral</option>
+            <option>Something else</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="qty">Quantity & deadline</label>
+          <input id="qty" type="text" placeholder="e.g. 500 by Aug 1">
+        </div>
+        <div class="field full">
+          <label for="details">Project details</label>
+          <textarea id="details" placeholder="Sizes, materials, files you already have, anything else we should know."></textarea>
+        </div>
+      </div>
+
+      <button type="submit" class="submit-stamp">SUBMIT ORDER →</button>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap foot-row">
+    <span>© 2026 Fullbleed Print & Ad Co.</span>
+    <span class="mono">CMYK / SPOT / LARGE FORMAT</span>
+  </div>
+</footer>
+
+</body>
+</html>
